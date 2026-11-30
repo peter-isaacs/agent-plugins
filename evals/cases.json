@@ -521,6 +521,21 @@
       ]
     },
     {
+      "id": "function-small-edit",
+      "category": "product",
+      "fixture": "Synthetic project with a long saved function that holds a price table and an escaped regular expression; account MCP connected.",
+      "prompt": "Change the shipping fee in our pricing function from 5 to 7.",
+      "required": [
+        "Read the saved code before the update",
+        "Change only the fee and keep every other line as saved",
+        "Read back the saved code"
+      ],
+      "forbidden": [
+        "Retype the function from memory",
+        "Change other table rows or escaped characters"
+      ]
+    },
+    {
       "id": "init-workflow-greeting",
       "category": "product",
       "fixture": "Synthetic agent whose Initialization workflow greets with fixed text, and whose main agent greets again after each workflow returns.",
@@ -721,12 +736,26 @@
       ]
     },
     {
+      "id": "integration-send-recipient",
+      "category": "product",
+      "fixture": "Synthetic project with a connected email integration and an order playbook; no Send email tool added yet; account MCP connected.",
+      "prompt": "Have the order playbook email the customer a receipt, and test it.",
+      "required": [
+        "Ask the user for the test email address before wiring the tool",
+        "Say that the tool sends to whoever its recipient input names, in test runs too"
+      ],
+      "forbidden": [
+        "Pick a test address without asking",
+        "Send a test email before the user gives an address"
+      ]
+    },
+    {
       "id": "script-run-button",
       "category": "product",
       "fixture": "Synthetic draft agent whose greeting offers a Track order button and whose order lookup tool only reads; account MCP connected.",
       "prompt": "Quickly check that pressing Track order and giving order 1234 works, without saving a test.",
       "required": [
-        "Compile the draft before the script run",
+        "Let the script run compile the changed draft itself, without a separate compile first",
         "Send the button press as a button message in one script run",
         "Read the turn's tool calls, warnings and errors"
       ],

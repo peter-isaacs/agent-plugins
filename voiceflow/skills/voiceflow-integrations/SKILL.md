@@ -31,6 +31,10 @@ say so and choose another kind of tool. Then attach it with
 In the Voiceflow UI, the user adds the tool in the agent's Tools. The tool
 works only once the integration is connected, so connect it first.
 
+A tool that sends to a person, such as Send email or Send SMS, reaches whoever
+its recipient input names, in test runs too. Ask the user for the test address
+or number before you wire it, and never pick one yourself.
+
 Use an existing integration when it supports the task; an API tool for a plain
 request; a function for logic; an MCP tool for a supported remote capability.
 Do not confuse the coding agent's Voiceflow MCP connection with an MCP server

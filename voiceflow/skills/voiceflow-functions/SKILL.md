@@ -64,6 +64,11 @@ Creating a function does not attach it to an agent. Declare inputs, outputs,
 and paths, then create the attachment with a WHAT + WHEN description. Read
 the `voiceflow-wiring` skill for defaults and captured results.
 
+To change part of an existing function, start from the code `vf_function_get`
+returns and change only the lines you mean to. Retyping long code from memory
+changes lines you did not mean to change, such as a constant, a table row or an
+escaped character. Read back the saved code after the update.
+
 Secrets arrive through declared inputs bound to secret references on the
 attachment; never read `args.secrets`. For the binding and its failure modes,
 read [secrets](references/sensitive-inputs.md). Tests may call real services, so use

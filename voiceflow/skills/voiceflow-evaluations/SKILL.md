@@ -38,8 +38,8 @@ Inspect same-turn handoffs and tool counts as well as response values. A correct
 answer repeated by a routing loop is still a defect; repeated tool execution can
 have additional effects even when a pure fixture makes the result look harmless.
 
-For conversation tests after edits, compile that draft first and use a fresh
-test user/session with the draft version. Otherwise the runtime can use old
+For conversation tests with `vf_conversation_send` after edits, compile that
+draft first and use a fresh test user/session with the draft version. Otherwise the runtime can use old
 routing even when the management API returns the new configuration. See the
 [compile sequence](references/request-shapes.md#compile-before-a-draft-conversation-test).
 
@@ -53,8 +53,9 @@ which step ended the conversation when one did. Next to the messages, pass
 widget does, or a user ID to run as a known caller on the draft; `variables`
 never goes inside the launch. Read its schema with `vf_describe_operations`
 first. To test a step deep in a workflow, send the messages that reach it; do
-not write the conversation state. It does not compile: compile first after an
-edit, and when the result says `needsRecompile: true`, compile and run it
+not write the conversation state. A draft that changed since its last compile
+is compiled before the run, and the result then says `compiledFirst: true`, so
+do not compile first. When the result says `needsRecompile: true`, run it
 again. Use `vf_conversation_send` only when the next message depends on the
 reply. A reply is not proof a
 tool worked; read the turn's tool calls, warnings, and errors. For the full

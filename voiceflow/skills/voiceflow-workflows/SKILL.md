@@ -115,7 +115,8 @@ that change. Take a workflow off the list with `vf_agent_remove_workflow`. The
 workflow itself stays. Each of these three tools changes one entry and keeps
 every other. Adding a workflow that is already listed fails. Changing or
 removing one that is not listed fails too. Deleting a workflow with
-`vf_workflow_delete` leaves its entry in the list, so remove the entry as well.
+`vf_workflow_delete` leaves its entry in the list, so remove the entry as well,
+and the routing rule that names the workflow with `vf_agent_patch_instructions`.
 
 `vf_agent_update` with `workflows` replaces the whole list. Use it only when
 the user wants to replace the list. Read the list first and send every entry

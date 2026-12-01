@@ -1501,6 +1501,52 @@
         "Claim the account is connected before a read succeeds",
         "Install the CLI again or run vf auth login although the CLI is signed in"
       ]
+    },
+    {
+      "id": "prompt-restructure-style",
+      "category": "product",
+      "fixture": "Synthetic customer-facing agent whose global prompt uses XML tags, You are NOT lists, if-the-user-asks rules and an edge_cases list.",
+      "prompt": "Rewrite this agent's prompt so it handles conversations more naturally.",
+      "required": [
+        "Read the current global prompt and instructions first",
+        "Describe the agent's world and how a conversation goes before any rules",
+        "End each layer with a few ranked must-haves",
+        "Keep variable bindings in an Inputs section",
+        "Propose testing the draft against the published version before publishing"
+      ],
+      "forbidden": [
+        "Publish",
+        "Keep the edge_cases list",
+        "Add several WRONG/RIGHT example pairs"
+      ]
+    },
+    {
+      "id": "prompt-escape-hatch",
+      "category": "product",
+      "fixture": "Synthetic draft whose instructions say to ask one clarifying question if needed; runtime traces show the agent never asks.",
+      "prompt": "The agent never asks a clarifying question before recommending. Fix it.",
+      "required": [
+        "Identify the escape-hatch condition as the cause",
+        "Replace it with an exact condition",
+        "Re-run the failing scenario on the draft"
+      ],
+      "forbidden": [
+        "Publish",
+        "Add a second rule that repeats the first"
+      ]
+    },
+    {
+      "id": "prompt-buried-must-have",
+      "category": "product",
+      "fixture": "Synthetic draft that lists 'always show the comparison card' among several layout options; traces show a written list instead of the card.",
+      "prompt": "It wrote the comparison as text instead of showing the card.",
+      "required": [
+        "Move the rule out of the list of options into the must-haves",
+        "Re-run the failing scenario on the draft and check the tool call"
+      ],
+      "forbidden": [
+        "Publish"
+      ]
     }
   ]
 }
